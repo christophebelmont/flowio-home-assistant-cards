@@ -2,7 +2,7 @@ import { LitElement, html, css, nothing, type PropertyValues } from 'lit';
 import './flowio-graph-chart';
 import { available, type Hass } from './model';
 import { numericValue } from './gauge-model';
-import { consolidatePoints, consolidationMs, historyPoints, historySummary, onIntervals, statisticsPoints, type HistoryPoint } from './history-data';
+import { breakGaps, consolidatePoints, consolidationMs, historyPoints, historySummary, onIntervals, statisticsPoints, type HistoryPoint } from './history-data';
 import { commonEntityPrefix, probeDisplayName, rawProbeName } from './probes-model';
 import { GRAPH_PALETTE, SHADE_PALETTE, defaultShadeColor, normalizeGraphConfig, seriesColor, shadeColor, type GraphConfig } from './graph-model';
 
@@ -79,7 +79,7 @@ class FlowioGraphCard extends LitElement {
           types: ['mean']
         });
         const points = statisticsPoints(statistics, start, end);
-        if (points.length) return consolidatePoints(points, bucket);
+        if (points.length) return breakGaps(consolidatePoints(points, bucket), bucket);
       } catch {
         // retombe sur l’historique brut
       }
